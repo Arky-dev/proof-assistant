@@ -1,0 +1,1 @@
+define add = (fun (n : Nat) -> (fun (m : Nat) -> Ind((fun (k : Nat) -> Nat), m, (fun (nprev : Nat) -> (fun (acc : Nat) -> (S acc))), n)))

@@ -1,0 +1,7 @@
+Nat => Nat
+intro n
+elim n
+zero
+intro k
+intro m
+exact k

@@ -1,0 +1,10 @@
+Nat => Nat => Nat
+intro m
+intro n
+use mult
+elim n
+suc
+zero
+intro k
+intro acc
+exact (mult m acc)

@@ -1,0 +1,1 @@
+define sym = (fun (A : Type) -> (fun (x : A) -> (fun (y : A) -> (fun (e : (x = y)) -> J (fun (a : A) -> (fun (b : A) -> (fun (eq : (a = b)) -> (b = a)))) (fun (a : A) -> (Refl a)) x y e))))

@@ -1,0 +1,9 @@
+Nat => Nat => Nat
+intro n
+intro m
+elim n
+exact m
+intro nprev
+intro acc
+suc
+exact acc

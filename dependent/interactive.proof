@@ -1,0 +1,5 @@
+import dnat
+prove mulS = (m : Nat) -> (k : Nat) -> (add m (mult m k) = mult m (S k))
+save mulS dnat
+prove mulcomm = (n : Nat) -> (m : Nat) -> ((mult n m) = (mult m n))
+save mulcomm dnat

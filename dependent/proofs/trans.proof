@@ -1,0 +1,1 @@
+define trans = (fun (A : Type) -> (fun (x : A) -> (fun (y : A) -> (fun (z : A) -> (fun (e1 : (x = y)) -> (fun (e2 : (y = z)) -> (J((fun (a : A) -> (fun (b : A) -> (fun (eq : (a = b)) -> ((h : (x = a)) -> (x = b))))), (fun (a : A) -> (fun (h : (x = a)) -> h)), y, z, e2) e1)))))))

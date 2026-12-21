@@ -1,0 +1,10 @@
+((not A) \/ B) => A => B
+intro f
+intro a
+elim f
+cut _
+intro bot
+elim bot
+elim f
+exact a
+exact f

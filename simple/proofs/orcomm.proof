@@ -1,0 +1,7 @@
+A \/ B => B \/ A
+intro o
+elim o
+right
+exact o
+left
+exact o

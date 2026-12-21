@@ -1,0 +1,8 @@
+not (not (A \/ not A))
+intro f
+elim f
+right
+intro a
+elim f
+left
+exact a

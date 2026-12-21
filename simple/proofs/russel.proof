@@ -1,0 +1,19 @@
+(A => not A) => (not A => A) => _
+intro f
+intro g
+cut A
+intro a
+cut A => _
+intro na
+elim na
+exact a
+elim f
+exact a
+elim g
+intro x
+cut A => _
+intro h
+elim h
+exact x
+elim f
+exact x
