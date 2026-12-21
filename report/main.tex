@@ -1,0 +1,307 @@
+% main.tex — Minimalist research paper with header (Overleaf-friendly)
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Engine detection & fonts ----------
+\usepackage{iftex}
+
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \defaultfontfeatures{Ligatures=TeX,Scale=MatchLowercase}
+  \setmainfont{TeX Gyre Termes}
+  \setsansfont{TeX Gyre Heros}
+\fi
+
+% ---------- Language & typography ----------
+\usepackage[french,english]{babel}
+\selectlanguage{english}
+\usepackage{microtype}
+\linespread{1.03}
+
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{subcaption}
+% ---------- Page geometry ----------
+\usepackage[a4paper,top=2.8cm,bottom=2.2cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{tikz}
+
+\usetikzlibrary{positioning,fit,backgrounds,arrows.meta,calc}
+
+% ---------- Colors & hyperlinks ----------
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{0B5FFF}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent
+}
+\definecolor{corpusbase}{HTML}{1A1A1A}   % dark text color
+\definecolor{corpusdetail}{HTML}{0B5FFF} % accent color for annotations
+\definecolor{corpusgray}{gray}{0.96}     % background for the example
+
+
+\usepackage{tcolorbox}
+\tcbset{
+  corpusstyle/.style={
+    enhanced,
+    boxrule=0pt,
+    colback=corpusgray,
+    sharp corners,
+    left=1em,
+    right=1em,
+    top=0.7em,
+    bottom=0.7em,
+    before skip=1em,
+    after skip=1em,
+  }
+}
+
+% command to color annotations
+\newcommand{\anno}[2]{\texttt{#1\_{\textcolor{corpusdetail}{#2}}}}
+
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=1.5em, label=--}
+
+% ---------- Header / Footer ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % clear header/footer
+\renewcommand{\headrulewidth}{0.4pt} % thin rule for elegance
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\textsc{Logic : Proof assistant project}}
+\fancyhead[R]{\footnotesize Paul \textsc{Avérous} }
+\fancyfoot[C]{\footnotesize\thepage}
+
+% optional: remove header on first page (uncomment next line)
+% \thispagestyle{plain}
+
+% ---------- Title styling ----------
+\usepackage{titling}
+\pretitle{\begin{center}\Huge\bfseries}
+\posttitle{\par\end{center}\vskip 0.4em}
+\preauthor{\begin{center}\large}
+\postauthor{\par\end{center}}
+\predate{\begin{center}\small}
+\postdate{\par\end{center}}
+
+% Compact author block
+\usepackage{authblk}
+\renewcommand\Authfont{\small\scshape}
+\renewcommand\Affilfont{\small}
+\setlength{\affilsep}{0.6em}
+
+% ---------- Section appearance ----------
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{1.1\baselineskip}{0.5\baselineskip}
+
+% ---------- Maths, figures, and theorems ----------
+\usepackage{array}
+\usepackage{amsmath,amssymb,amsthm}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\usepackage{graphicx,booktabs,float}
+\usepackage[font=small,labelfont=bf]{caption}
+
+\usepackage{xcolor}
+\usepackage{mdframed}
+
+% Define a left-bar quote environment
+\newmdenv[
+  linecolor=accent,       % color of left bar
+  topline=false,
+  bottomline=false,
+  rightline=false,
+  leftline=true,
+  linewidth=2pt,
+  skipabove=1em,
+  skipbelow=1em,
+  innerleftmargin=0.8em,
+  innerrightmargin=0.8em,
+  innertopmargin=0.5em,
+  innerbottommargin=0.5em,
+  % backgroundcolor=gray!5, % optional subtle background
+]{CiteBox}
+
+\usepackage{inconsolata} % clean monospace font
+\definecolor{jsonbg}{gray}{0.97}
+\definecolor{jsonkey}{HTML}{0B5FFF}
+\definecolor{jsonstring}{HTML}{A31515}
+
+\tcbset{
+  jsonstyle/.style={
+    enhanced,
+    boxrule=0pt,
+    colback=jsonbg,
+    sharp corners,
+    left=1em,
+    right=1em,
+    top=0.6em,
+    bottom=0.6em,
+    before skip=0.8em,
+    after skip=0.8em,
+  }
+}
+
+\definecolor{examplebg}{gray}{0.97}
+\definecolor{token}{HTML}{1A73E8}     % blue for tokens
+\definecolor{annotation}{HTML}{D93025} % red for annotation details
+
+\tcbset{
+  examplestyle/.style={
+    enhanced,
+    colback=examplebg,
+    boxrule=0pt,
+    sharp corners,
+    left=1em,
+    right=1em,
+    top=0.6em,
+    bottom=0.6em,
+    before skip=1em,
+    after skip=1em
+  }
+}
+\newcommand{\email}[1]{\texttt{#1}}
+
+\title{Report on the proof assistant project}
+\author{Paul Avérous}
+% \affil[1]{\'Ecole Polytechnique \\ \email{paul.averous@polytechnique.edu}}
+% \date{\today}
+% \date{\href{https://github.com/Arky-dev/Cell-detection}{https://github.com/Arky-dev/Cell-detection}}
+
+\begin{document}
+
+\maketitle
+
+This project was conducted following Samuel Mimram's instructions that can be found at \href{https://www.lix.polytechnique.fr/Labo/Samuel.Mimram/teaching/pp/TD/4.prover.html}{https://www.lix.polytechnique.fr/Labo/Samuel.Mimram/teaching/pp/TD/4.prover.html}
+
+\bigbreak This project implements all mandatory sections of the subject, along with two of the optional extensions in Section 4 (namely sections 4.1 and 4.2) as well as Section 5.16 without which the end of Section 5.14 would have been essentially undoable. Sections 4.3, 5.15, 5.17 and 5.18 were not done.
+
+\begin{tcolorbox}[title=Note on the use of AI, colback=gray!2]
+Large Language Models (namely Gemini 4 Hydrogen) were used throughout this project for error debugging but not for the implementation except for the migration of the \texttt{prove} function from simple to dependent types, but not for the implementation of the new commands or new cases (e.g. elimination). The model was also used to get a better understanding and intuition of the functions that were to be implemented.
+\end{tcolorbox}
+
+\section{What was implemented in this project}
+
+The project is built with \texttt{dune} and can be compiled and executed as normal from the \texttt{simple/} or \texttt{dependent/} directories using \texttt{dune build} and \texttt{dune exec ./prover.exe} $(1)$.
+\newline
+Please note that the behavior expected from \texttt{cat proofs/add.proof | dune exec ./prover.exe} was removed. Files can be checked by running the project using $(1)$ and then specifying the name of the file you want to check.
+
+\subsection{Simple types}
+
+\paragraph{Basic type inference and checking} We implemented the simple types (\texttt{TVar}, \texttt{Arr},...) and Church-style terms (\texttt{Var}, \texttt{App}, ...), along with printing functions \texttt{string\_of\_ty} and \texttt{string\_of\_tm}. Type inference (\texttt{infer\_type}) and type checking (\texttt{check\_type}) were implemented as mutually recursive functions. All of this was mentioned in the subject.
+
+\paragraph{Interactive prover} We implemented context and sequent formatting and an interactive cmd line interface to use tactics. Supported tactics were only the mandatory ones i.e. \texttt{intro}, \texttt{exact}, \texttt{elim}, \texttt{cut}, \texttt{fst}, \texttt{snd}, \texttt{left}, \texttt{right}, \texttt{zero}, \texttt{suc}, and \texttt{use}. \\
+At the end of every proof, the final proof term is checked against the original goal.
+
+\paragraph{Proof recording} We implemented an automatic session logging using an optional \texttt{log\_file} so interactive proofs are recorded into \texttt{proofs/<name>.proof}. These files can be checked on startup.
+
+\paragraph{Natural numbers} We introduced natural numbers using the usual \texttt{zero} and \texttt{suc} introduction tactics and extended \texttt{elim} to generate the base case and inductive step when proving something on natural numbers.
+
+\paragraph{Reduction} We implemented collection of all free variables, collision-free fresh variable generation using a reference, capture-avoiding substitution, single-step reduction, and full normalization.
+
+\paragraph{Declarations and proof reuse} We implemented a proof loader and the \texttt{use} tactic, allowing the use of previously saved proofs in the \texttt{proof} directory to be loaded, type-checked, and used inside new proofs.
+
+
+
+\subsection{Dependent types}
+
+As mentioned previously, we implemented the full mandatory dependent type checker (Sections 5.1 to 5.14) along with the interactive tactic prover (Section 5.16).
+
+\paragraph{Core functions}  We implemented conversion to string, capture-avoiding substitution using a fresh variable generator as in the simple type case, context formatting, full normalization including $\delta$-reduction for definitions in the context, $\alpha$-equivalence, and $\alpha$ and $\beta$-conversion.
+
+\paragraph{Type inference and checking} We implemented mutually recursive \texttt{infer} and \texttt{check} functions with particular attention given to error messages. Type comparison uses \texttt{conv} rather than structural equality, and both \texttt{Ind} and \texttt{J} validate all their arguments against typing rules.
+
+\paragraph{Interaction loop and persistence} Beyond the base commands (\texttt{assume}, \texttt{define}, \texttt{context}, ...), we added \texttt{prove}, \texttt{save}, and \texttt{import}. The \texttt{save} command renames bound variables with a dedicated prefix (\texttt{s1}, \texttt{s2}, \dots) before writing a \texttt{define} statement to \texttt{proofs/<name>.proof} (or creating a file in the name of the proof is no filename is provided), avoiding variable-name collisions across sessions, which happened during testing.
+
+\paragraph{Interactive prover} Like with simple types, we implemented an interactive cmd line interface in which you can use \texttt{intro}, \texttt{exact}, \texttt{refl}, \texttt{zero}, \texttt{suc}, \texttt{cut}, \texttt{elim}, \texttt{let}, \texttt{norm}, and \texttt{abort}. The \texttt{let} tactic lets you declare intermediate equalities, while keeping proof terms compact and closed. Every completed proof is re-checked with \texttt{check !env proof\_term ty} before being added to the context.
+
+
+\section{Testing the project}
+
+\subsection{Simple types}
+
+In the case of simple types, running \texttt{dune exec ./prover.exe} runs a sequence of checks mentioned in the subject before launching the interactive prover. Just running the code using $(1)$ will be enough to pass these tests. To test any of the other proofs in the project, just answer yes to the first question in the cmd line interface and specify the name of the file you want to check. The proof will be checked automatically.
+
+\subsection{Dependent types}
+
+In the \texttt{dependent/} directory, running \texttt{dune exec ./prover.exe} also opens the interactive loop, where saved proof files can be loaded with \texttt{import <name>}. All definitions and proofs are type-checked when imported and can be inspected with \texttt{type}, \texttt{check}, and \texttt{eval}.
+
+We used this interactive loop to formalize part of the results of Sections 5.12 to 5.14 (starting by addassoc, the other were done by hand) in a single reusable proof file \texttt{dnat}. It was especially useful when defining intermediate lemmas. Without the interactive process it would be very hard to define some of the functions.
+
+As an example of the saved format, the final proof of commutativity of multiplication (\texttt{mulcomm}) chains \texttt{mulz}, \texttt{sym}, \texttt{trans}, \texttt{addcongright}, and \texttt{mulS}:
+\begin{tcolorbox}
+\begin{verbatim}
+define mulcomm = (fun (s245 : Nat) -> (fun (s246 : Nat) ->
+  Ind (fun (s249 : Nat) -> (((mult s249) s246) = ((mult s246) s249)))
+    ((((sym Nat) ((mult s246) Z)) Z) (mulz s246))
+    (fun (s247 : Nat) -> (fun (s248 : (((mult s247) s246) = ((mult s246) s247))) ->
+      ((((((trans Nat) ((add s246) ((mult s247) s246)))
+                       ((add s246) ((mult s246) s247)))
+                       ((mult s246) (S s247)))
+        ((((addcongright s246) ((mult s247) s246)) ((mult s246) s247)) s248))
+        ((mulS s246) s247))))
+    s245))
+\end{verbatim}
+\end{tcolorbox}
+
+\section{Difficulties encountered}
+
+\subsection{Simple types}
+
+The main challenges I faced while implementing the simply typed part were the following :
+
+\paragraph{Precision in reduction and implementation of tactics} When implementing some of the functions, a lot of precision was required to be sure about what input went in which function in which order for every case. Thankfully, the subject was pretty gradual when it came to the implementation of some functions, but others like the substitution required particular attention when doing all the cases at once.
+
+\paragraph{Dual input handling} Making the same tactic loop handle both interactive work and automatic file load and use required a number of iterations to get right, as well as extensive testing to check if everything still worked with nested calls etc...
+
+\paragraph{Constructing some of the proofs} Proofs such as \texttt{impdm.proof} cannot be completed directly and require introducing using the \texttt{cut} tactic before applying \texttt{elim}, which took some time to get used to.
+
+\subsection{Dependent types}
+
+\paragraph{Saving and parsing consistency} When saving and importing proofs containing \texttt{Ind} and \texttt{J}, the initial \texttt{to\_string} output used parentheses and commas, whereas the parser used arguments separated by spaces. This caused a number of issues when trying to import files that made me lose some time.
+
+\paragraph{Fresh variable collisions} Because \texttt{fresh\_var} resets its counter to $0$ in every new session, importing a saved term that still contained bound variables caused a number of errors due to variable capturing, that disappeared when importing a second time. We introduced a function to rename the variables in the final function with another prefix to avoid these issues.
+
+\paragraph{Scope of the let tactic} Initially, \texttt{let} extended the local context during the recursive call without binding the variable in the returned proof term, causing errors during the final type check due to unknown variables. To fix this, we wrapped the body in a $\beta$ reduction.
+
+\paragraph{Limiting Normalization} Because \texttt{normalize} unfolds definitions completely, inspecting normalized goals during interactive proofs would expand functions like \texttt{add} and \texttt{mult} into large nested \texttt{Ind} expressions. Thus, we used unnormalized goals for the display but maintained the conversion checks underneath.
+
+
+\section{Possible extensions}
+
+\paragraph{General inductive types} Implementing options, lists, and W-types (as mentioned in Section 4.3) directly in the simply typed part would enable richer proofs.
+
+\paragraph{Universe hierarchy and consistency} Currently, \texttt{Type} has type \texttt{Type} itself, which makes the system logically inconsistent (see Russell's paradox). Adding a hierarchy of universes ($\texttt{Type}_0 : \texttt{Type}_1 : \dots$) would fix this issue.
+
+
+\paragraph{Separating tests from the interactive CLI} Moving all of the testing to a dedicated program would have been good to keep the code cleaner.
+
+\paragraph{Agda-inspired extensions} In both the simple and dependent type parts, a number of extensions can be thought of by looking at what is done in Agda. For instance :
+\begin{itemize}
+    \item Suggest variables of the right type when the objective's type is known
+    \item Trying to automatically construct the right type using the current functions
+    \item Refining the use of functions. For instance, when using J, just stating we are using J and then the prover automatically asking for each variable one by one.
+    \item In the same line of ideas, making equality transitivity easier : when starting on the LHS term, transitivity should reduce the proof to another equality that could be closer to the goal (or not).
+\end{itemize}
+
+\paragraph{Lemma introduction} While proving something, we often realize that we need to prove another lemma first. Currently it is not possible since the \texttt{proof} environment does not share the same commands as the general environment, but they could be combined to introduce lemmas in the middle of proofs to be used later.
+
+\section{Conclusion}
+
+This project spans the implementation of a basic type checker for the simply typed $\lambda$-calculus to a working dependently typed proof assistant in \texttt{OCaml} capable of checking and interactively constructing full proofs. We implemented capture-avoiding substitution, normalization, conversion checking, proof persistence, and a tactic loop which showed us how closely the core checker and the user interface depend on each other. Even with a deliberately small core, extending the prover with a few basic additional tactics (\texttt{let}, \texttt{save} and \texttt{import}) proved sufficient to formalize a number of arithmetic properties that we had proved in Agda.
+
+
+\end{document}
